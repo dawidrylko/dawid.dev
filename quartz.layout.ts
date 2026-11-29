@@ -4,6 +4,7 @@ import ContentMeta from "./quartz/components/custom/ContentMeta"
 import CookieConsent from "./quartz/components/custom/CookieConsent"
 import Footer from "./quartz/components/custom/Footer"
 import Head from "./quartz/components/custom/Head"
+import { GITHUB_URL, LINKEDIN_URL, X_URL } from "./quartz/components/custom/profileLinks"
 
 const measurementId = "G-D2GF97WSHZ"
 const privacySlug = "privacy"
@@ -20,9 +21,9 @@ export const sharedPageComponents: SharedLayout = {
     links: {
       Home: "https://dawid.dev",
       Website: "https://dawidrylko.com/",
-      GitHub: "https://github.com/dawidrylko",
-      Twitter: "https://twitter.com/dawidrylko",
-      LinkedIn: "https://www.linkedin.com/in/dawidrylko/",
+      GitHub: GITHUB_URL,
+      Twitter: X_URL,
+      LinkedIn: LINKEDIN_URL,
     },
   }),
 }

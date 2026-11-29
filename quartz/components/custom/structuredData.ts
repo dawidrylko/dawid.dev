@@ -1,5 +1,6 @@
 import type { Element, ElementContent, Root } from "hast"
 import { isNoindexSlug } from "./noindexRoutes"
+import { GITHUB_URL, LINKEDIN_URL } from "./profileLinks"
 
 /**
  * JSON-LD for every page, as one @graph.
@@ -21,11 +22,7 @@ const PERSON = {
   "@id": PERSON_ID,
   name: "Dawid Ryłko",
   url: "https://dawidrylko.com/",
-  sameAs: [
-    "https://dawid.dev/",
-    "https://github.com/dawidrylko",
-    "https://www.linkedin.com/in/dawidrylko",
-  ],
+  sameAs: ["https://dawid.dev/", GITHUB_URL, LINKEDIN_URL],
 }
 
 const SITE_NAME = "dawid.dev"
