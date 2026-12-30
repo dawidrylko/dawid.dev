@@ -1,6 +1,6 @@
 import type { Root } from "hast"
 import { i18n } from "../../i18n"
-import { FullSlug, getFileExtension, joinSegments, pathToRoot } from "../../util/path"
+import { FullSlug, joinSegments, pathToRoot } from "../../util/path"
 import { CSSResourceToStyleElement, JSResourceToScriptElement } from "../../util/resources"
 import { googleFontHref, googleFontSubsetHref } from "../../util/theme"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "../types"
@@ -93,10 +93,7 @@ export default (() => {
             <meta property="og:image" content={ogImageDefaultPath} />
             <meta property="og:image:url" content={ogImageDefaultPath} />
             <meta name="twitter:image" content={ogImageDefaultPath} />
-            <meta
-              property="og:image:type"
-              content={`image/${getFileExtension(ogImageDefaultPath) ?? "png"}`}
-            />
+            <meta property="og:image:type" content="image/png" />
           </>
         )}
 

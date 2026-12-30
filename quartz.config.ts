@@ -5,6 +5,7 @@ import { LlmsTxt } from "./quartz/plugins/emitters/llmstxt"
 import { KatexAssets } from "./quartz/plugins/emitters/katexAssets"
 import { Sitemap } from "./quartz/plugins/emitters/sitemap"
 import { RSS } from "./quartz/plugins/emitters/rss"
+import { OgImages } from "./quartz/plugins/emitters/ogImages"
 import { SelfHostedLatex } from "./quartz/plugins/transformers/selfHostedLatex"
 import { SelfHostedObsidianMarkdown } from "./quartz/plugins/transformers/selfHostedObsidianMarkdown"
 import { YouTubeFacade } from "./quartz/plugins/transformers/youtubeFacade"
@@ -105,7 +106,7 @@ const config: QuartzConfig = {
       Plugin.Static(),
       Plugin.Favicon(),
       Plugin.NotFoundPage(),
-      Plugin.CustomOgImages(),
+      OgImages(),
       Plugin.CNAME(),
       Robots(),
       LlmsTxt(),
