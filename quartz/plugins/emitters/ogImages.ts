@@ -5,16 +5,19 @@ import { CustomOgImages } from "./ogImage"
 type OgImagesOptions = Parameters<typeof CustomOgImages>[0]
 type MetaProps = { property?: string; content?: string }
 
-export function withoutTypeDot(head: VNode<any>): VNode<any> {
+function imageType(content: string): string {
+  const extension = content.replace(/^image\/\.?/, "").toLowerCase()
+  return `image/${extension === "jpg" ? "jpeg" : extension}`
+}
+
+export function withValidImageType(head: VNode<any>): VNode<any> {
   let found = false
   const children = toChildArray(head.props.children).map((child) => {
     if (!isValidElement(child)) return child
     const { property, content } = child.props as MetaProps
     if (property !== "og:image:type" || !content) return child
     found = true
-    return cloneElement(child as VNode<MetaProps>, {
-      content: content.replace("image/.", "image/"),
-    })
+    return cloneElement(child as VNode<MetaProps>, { content: imageType(content) })
   })
   if (!found) {
     throw new Error("OgImages: upstream CustomOgImages no longer emits og:image:type")
@@ -33,8 +36,8 @@ export const OgImages: QuartzEmitterPlugin<OgImagesOptions> = (opts) => {
         ...resources,
         additionalHead: resources?.additionalHead?.map((head) =>
           typeof head === "function"
-            ? (pageData) => withoutTypeDot(head(pageData) as VNode)
-            : withoutTypeDot(head as VNode),
+            ? (pageData) => withValidImageType(head(pageData) as VNode)
+            : withValidImageType(head as VNode),
         ),
       }
     },
