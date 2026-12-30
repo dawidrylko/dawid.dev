@@ -10,7 +10,7 @@ function imageType(content: string): string {
   return `image/${extension === "jpg" ? "jpeg" : extension}`
 }
 
-export function withValidImageType(head: VNode<any>): VNode<any> {
+export function withValidImageTags(head: VNode<any>): VNode<any> {
   let found = false
   const children = toChildArray(head.props.children).map((child) => {
     if (!isValidElement(child)) return child
@@ -22,7 +22,14 @@ export function withValidImageType(head: VNode<any>): VNode<any> {
   if (!found) {
     throw new Error("OgImages: upstream CustomOgImages no longer emits og:image:type")
   }
-  return cloneElement(head, {}, ...children)
+  const isImage = (child: (typeof children)[number]) =>
+    isValidElement(child) && (child.props as MetaProps).property === "og:image"
+  return cloneElement(
+    head,
+    {},
+    ...children.filter(isImage),
+    ...children.filter((child) => !isImage(child)),
+  )
 }
 
 export const OgImages: QuartzEmitterPlugin<OgImagesOptions> = (opts) => {
@@ -36,8 +43,8 @@ export const OgImages: QuartzEmitterPlugin<OgImagesOptions> = (opts) => {
         ...resources,
         additionalHead: resources?.additionalHead?.map((head) =>
           typeof head === "function"
-            ? (pageData) => withValidImageType(head(pageData) as VNode)
-            : withValidImageType(head as VNode),
+            ? (pageData) => withValidImageTags(head(pageData) as VNode)
+            : withValidImageTags(head as VNode),
         ),
       }
     },
