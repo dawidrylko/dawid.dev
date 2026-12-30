@@ -36,6 +36,22 @@ describe("withValidImageType", () => {
   })
 })
 
+describe("branding files", () => {
+  const pngSize = (name: string) => {
+    const file = readFileSync(join("quartz", "static", name))
+    assert.equal(file.toString("latin1", 1, 4), "PNG", `${name} is not a PNG file`)
+    return [file.readUInt32BE(16), file.readUInt32BE(20)]
+  }
+
+  test("the default share image is a PNG of the size Head.tsx declares", () => {
+    assert.deepEqual(pngSize("og-image.png"), [1200, 630])
+  })
+
+  test("the icon is a PNG, which the share cards need to draw it", () => {
+    pngSize("icon.png")
+  })
+})
+
 describe("built output", { skip: missing ? "run `npx quartz build` first" : false }, () => {
   test("every page has one share image and declares its type", () => {
     let checked = 0
