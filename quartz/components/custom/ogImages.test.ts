@@ -43,7 +43,7 @@ describe("branding files", () => {
     return [file.readUInt32BE(16), file.readUInt32BE(20)]
   }
 
-  test("the default share image is a PNG of the size Head.tsx declares", () => {
+  test("the default share image is a PNG of the size the pages declare", () => {
     assert.deepEqual(pngSize("og-image.png"), [1200, 630])
   })
 
